@@ -42,12 +42,23 @@
 
 static inline void free_static_directwrite_global ();
 
+namespace
+{
+  IDWriteFactory* s_factory;
+}
+
+void
+hb_directwrite_set_factory (IDWriteFactory* factory)
+{
+  s_factory = factory;
+}
+
 static struct hb_directwrite_global_lazy_loader_t : hb_lazy_loader_t<hb_directwrite_global_t,
 								     hb_directwrite_global_lazy_loader_t>
 {
   static hb_directwrite_global_t * create ()
   {
-    hb_directwrite_global_t *global = new hb_directwrite_global_t;
+    hb_directwrite_global_t *global = new hb_directwrite_global_t(s_factory);
 
     if (unlikely (!global))
       return nullptr;

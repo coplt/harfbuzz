@@ -186,13 +186,9 @@ public:
 
 struct hb_directwrite_global_t
 {
-  hb_directwrite_global_t ()
+  hb_directwrite_global_t (IDWriteFactory* factory) : dwriteFactory(factory)
   {
-    HRESULT hr = DWriteCreateFactory (DWRITE_FACTORY_TYPE_SHARED, __uuidof (IDWriteFactory),
-				      (IUnknown**) &dwriteFactory);
-
-    if (unlikely (hr != S_OK))
-      return;
+    if (factory == nullptr) return;
 
     fontFileLoader = new DWriteFontFileLoader ();
     dwriteFactory->RegisterFontFileLoader (fontFileLoader);

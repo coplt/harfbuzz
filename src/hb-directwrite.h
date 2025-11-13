@@ -31,6 +31,9 @@
 
 HB_BEGIN_DECLS
 
+HB_EXTERN void
+hb_directwrite_set_factory (IDWriteFactory* factory);
+
 HB_EXTERN hb_face_t *
 hb_directwrite_face_create (IDWriteFontFace *dw_face);
 
